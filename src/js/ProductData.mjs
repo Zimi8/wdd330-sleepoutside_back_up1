@@ -1,12 +1,10 @@
-const baseURL = "https://wdd330-backend.onrender.com/";
+const baseURL = import.meta.env.VITE_SERVER_URL;
 
 export default class ProductData {
-  constructor(category) {
-    this.category = category;
-  }
+  constructor() {}
 
-  async getData() {
-    const response = await fetch(`${baseURL}products/search/${this.category}`);
+  async getData(category) {
+    const response = await fetch(`${baseURL}products/search/${category}`);
     if (response.ok) {
       const data = await response.json();
       return data.Result;
