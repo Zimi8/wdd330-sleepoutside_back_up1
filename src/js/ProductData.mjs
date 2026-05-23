@@ -1,23 +1,27 @@
-function convertToJson(res) {
-  if (res.ok) {
-    return res.json();
-  } else {
-    throw new Error("Bad Response");
-  }
-}
+const baseURL = "https://wdd330-backend.onrender.com/";
 
 export default class ProductData {
   constructor(category) {
     this.category = category;
-    this.path = `../json/${this.category}.json`;
   }
-  getData() {
-    return fetch(this.path)
-      .then(convertToJson)
-      .then((data) => data);
+
+  async getData() {
+    const response = await fetch(`${baseURL}products/search/${this.category}`);
+    if (response.ok) {
+      const data = await response.json();
+      return data.Result;
+    } else {
+      throw new Error("Bad Response");
+    }
   }
+
   async findProductById(id) {
-    const products = await this.getData();
-    return products.find((item) => item.Id === id);
+    const response = await fetch(`${baseURL}product/${id}`);
+    if (response.ok) {
+      const data = await response.json();
+      return data.Result;
+    } else {
+      throw new Error("Product not found");
+    }
   }
 }
