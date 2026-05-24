@@ -94,7 +94,6 @@ p {
   margin-top: -1.7em;
 }
 
-/* utility classes */
 .highlight {
   color: var(--tertiary-color);
 }
@@ -114,9 +113,7 @@ button {
   border-bottom: 2px solid var(--primary-color);
 }
 
-/* End utility classes */
 
-/* Cart icon styles */
 .cart {
   padding-top: 1em;
   position: relative;
@@ -131,7 +128,6 @@ button {
   fill: gray;
 }
 
-/* End cart icon styles */
 
 .mission {
   position: absolute;
@@ -168,7 +164,6 @@ button {
   color: var(--dark-grey);
 }
 
-/* Styles for product lists */
 .product-card {
   flex: 1 1 45%;
   margin: 0.25em;
@@ -191,7 +186,7 @@ button {
   font-size: 1em;
 }
 
-/* End product list card */
+
 
 .product-detail {
   padding: 1em;
@@ -203,12 +198,10 @@ button {
   width: 100%;
 }
 
-/* Start cart list card styles */
 .cart-card {
   display: grid;
   grid-template-columns: 25% auto 15%;
   font-size: var(--small-font);
-  /* max-height: 120px; */
   align-items: center;
 }
 
@@ -260,4 +253,17 @@ button {
 footer {
   font-size: var(--small-font);
   padding: 1em;
+}
+
+
+.discount-indicator {
+  color: #d9534f;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-top: -10px;
+  margin-bottom: 15px;
+  background-color: #fdf2f2;
+  padding: 5px 10px;
+  border-radius: 5px;
+  display: inline-block;
 }
