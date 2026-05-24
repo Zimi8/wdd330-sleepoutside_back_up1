@@ -1,23 +1,25 @@
-function convertToJson(res) {
-  if (res.ok) {
-    return res.json();
-  } else {
-    throw new Error("Bad Response");
-  }
-}
+const baseURL = import.meta.env.VITE_SERVER_URL;
 
 export default class ProductData {
-  constructor(category) {
-    this.category = category;
-    this.path = `../json/${this.category}.json`;
+  constructor() {}
+
+  async getData(category) {
+    const response = await fetch(`${baseURL}products/search/${category}`);
+    if (response.ok) {
+      const data = await response.json();
+      return data.Result;
+    } else {
+      throw new Error("Bad Response");
+    }
   }
-  getData() {
-    return fetch(this.path)
-      .then(convertToJson)
-      .then((data) => data);
-  }
+
   async findProductById(id) {
-    const products = await this.getData();
-    return products.find((item) => item.Id === id);
+    const response = await fetch(`${baseURL}product/${id}`);
+    if (response.ok) {
+      const data = await response.json();
+      return data.Result;
+    } else {
+      throw new Error("Product not found");
+    }
   }
 }
